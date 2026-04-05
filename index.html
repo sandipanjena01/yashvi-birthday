@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Yashvi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+background-size:400% 400%;
+animation:bg 12s infinite;
+color:white;
+text-align:center;
+}
+
+@keyframes bg{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+h1{font-size:40px;}
+h2{font-size:28px;}
+p{font-size:20px; line-height:1.6;}
+
+#lock{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:black;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+font-size:30px;
+}
+
+#enter{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:998;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:18px;
+background:#ff4e50;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.memory{
+margin:60px 0;
+animation:fadeUp 1.5s;
+}
+
+.photo{
+width:85%;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.note{
+margin-top:15px;
+font-size:22px;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(50px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.section{margin:80px 20px;}
+
+.chat{
+background:rgba(0,0,0,0.4);
+padding:15px;
+border-radius:15px;
+max-width:400px;
+margin:auto;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+width:70%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TIMER LOCK -->
+<div id="lock">
+<h1>⏳ Coming Soon ❤️</h1>
+<p id="countdown"></p>
+</div>
+
+<script>
+let unlockDate = new Date("April 7, 2026 00:00:00").getTime();
+
+if(window.location.search.includes("sandy=love")){
+document.getElementById("lock").style.display="none";
+}else{
+setInterval(()=>{
+let now=new Date().getTime();
+let diff=unlockDate-now;
+
+if(diff<=0){
+document.getElementById("lock").style.display="none";
+}else{
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById("countdown").innerHTML=
+d+"d "+h+"h "+m+"m left 💖";
+}
+},1000);
+}
+</script>
+
+<!-- ENTER -->
+<div id="enter">
+<h1>Tap to Enter 💖</h1>
+<button onclick="start()">Enter</button>
+</div>
+
+<script>
+function start(){
+document.getElementById("enter").style.display="none";
+}
+</script>
+
+<!-- TITLE -->
+<div class="section">
+<h1>🎉 Happy Birthday Yashvi ❤️ 🎉</h1>
+</div>
+
+<!-- MEMORIES -->
+<div id="memories"></div>
+
+<script>
+let notes=[
+"Happy Birthday to the girl who turned my normal life into something crazy beautiful ❤️✨",
+"Tu sirf meri girlfriend nahi… meri aadat ban chuki hai 🥺💞",
+"I don’t need Google… because all my searches end at you 😏❤️",
+"Agar tu saath hai na… toh life already sorted hai 🔥💯",
+"Tera gussa bhi cute lagta hai 😤❤️",
+"I fight with you because I care 😌💞",
+"You’re not just special… tu meri weakness hai 🥺🔥",
+"Har din tere saath ho toh hi perfect lagta hai ❤️✨",
+"Tu meri peace bhi hai… aur meri problem bhi 😏💘",
+"I’m lucky af to have you 🫶💯",
+"Tere bina sab kuch incomplete lagta hai 😶💔",
+"Tu smile karti hai toh mera mood set ho jata hai 😊❤️",
+"I don’t want perfect… I just want YOU 😌💞",
+"Tu meri story ka best part hai 📖❤️",
+"I’ll always try for you 🥺✨",
+"Best plot twist 😏🔥",
+"Love you more than my sleep 😂❤️",
+"Future tere saath hi 😌💖",
+"Tu door hai abhi… but not for long ✈️❤️",
+"Tu meri hai ❤️♾️",
+"Forever us 💖"
+];
+
+let container=document.getElementById("memories");
+
+for(let i=1;i<=21;i++){
+container.innerHTML+=`
+<div class="memory">
+<img src="photo${i}.jpg" class="photo">
+<p class="note">${notes[i-1]}</p>
+</div>`;
+}
+</script>
+
+<!-- STORY -->
+<div class="section">
+<h2>Our Story 💖</h2>
+<p>
+I met you as a friend… and now you’ve become someone I think about day and night 💭❤️<br><br>
+With you, I fight 😤, I love ❤️, I care 🫶… everything.<br><br>
+Almost 2 years… so many memories 🏡🤪💖<br><br>
+Happy Birthday Yashvi 🎂❤️  
+I’ll always love you ♾️💞
+</p>
+</div>
+
+<!-- SECRET -->
+<div class="section">
+<button onclick="secret()">Unlock Secret 🔐</button>
+<p id="sec" style="display:none;">
+I don’t just love you… I feel you in everything 💖♾️
+</p>
+</div>
+
+<script>
+function secret(){
+document.getElementById("sec").style.display="block";
+}
+</script>
+
+<!-- GAME -->
+<div class="section">
+<h2>Catch My Heart ❤️</h2>
+<button onclick="score++">❤️</button>
+<p>Score: <span id="score">0</span></p>
+</div>
+
+<script>
+let score=0;
+setInterval(()=>{
+document.getElementById("score").innerText=score;
+},100);
+</script>
+
+<!-- CHAT -->
+<div class="section chat">
+<h2>Chat with Me 💬</h2>
+<input id="input" placeholder="Type...">
+<button onclick="reply()">Send</button>
+<p id="chat"></p>
+</div>
+
+<script>
+function reply(){
+let msg=document.getElementById("input").value.toLowerCase();
+let res="";
+
+if(msg.includes("love")) res="I love you more than everything ❤️";
+else if(msg.includes("miss")) res="I miss you too much 🥺";
+else if(msg.includes("angry")) res="Tera gussa bhi cute hai 😤❤️";
+else res="Tu bas reh mere saath… sab perfect hai 💖";
+
+document.getElementById("chat").innerHTML+=
+"<br><b>You:</b> "+msg+"<br><b>Me:</b> "+res;
+}
+</script>
+
+<!-- PROPOSAL -->
+<div class="section">
+<h1>Will you stay with me forever? 💍</h1>
+<button onclick="alert('She said YES 😍❤️')">YES</button>
+<button onclick="alert('Think again 😏')">NO</button>
+</div>
+
+</body>
+</html>
